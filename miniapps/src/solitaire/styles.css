@@ -1,6 +1,11 @@
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html, body { height: 100%; }
+html {
+  height: 100%;
+  color-scheme: dark;
+  background: #0e2917;
+}
 body {
+  min-height: 100%;
   background: #14361f;
   background: radial-gradient(ellipse at top, #1d4d2d 0%, #0e2917 100%);
   color: #e8e4d8;
