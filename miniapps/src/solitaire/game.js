@@ -433,8 +433,13 @@ function endDrag(e) {
 }
 document.addEventListener('pointerup', endDrag);
 document.addEventListener('pointercancel', function () { endDrag({}); });
-$('btn-new').onclick = deal;
+$('btn-new').onclick = function () {
+  if (S && !S.won && S.moves > 0) $('confirm-new').className = '';
+  else deal();
+};
 $('btn-again').onclick = deal;
+$('btn-new-yes').onclick = function () { $('confirm-new').className = 'hidden'; deal(); };
+$('btn-new-no').onclick = function () { $('confirm-new').className = 'hidden'; };
 $('btn-undo').onclick = undo;
 $('btn-draw').onclick = function () { drawMode = drawMode === 1 ? 3 : 1; saveStats(); render(); };
 
