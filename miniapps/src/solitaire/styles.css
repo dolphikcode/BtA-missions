@@ -69,13 +69,17 @@ button:active { background: #357048; }
   line-height: 1.05;
   overflow: hidden;
 }
-.card .r { font-size: 1em; }
-.card .s { font-size: 1.1em; margin-top: -2px; }
-.card .big {
+.card .idx { display: flex; justify-content: space-between; align-items: baseline; width: 100%; }
+.card .idx .r { font-size: 1em; }
+.card .idx .s { font-size: 0.9em; }
+.card .pip {
   position: absolute;
-  right: 4px;
-  bottom: 2px;
-  font-size: 1.6em;
+  left: 0;
+  right: 0;
+  top: 55%;
+  transform: translateY(-50%);
+  text-align: center;
+  font-size: 2.5em;
   opacity: .85;
 }
 .card.red { color: #b3352c; }

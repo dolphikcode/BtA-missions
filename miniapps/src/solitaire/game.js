@@ -50,7 +50,7 @@ function restore() {
         var g = JSON.parse(v);
         if (g && g.tab && g.tab.length === 7 && g.fnd && g.fnd.length === 4 && !g.won) {
           S = g;
-          S.started = Date.now();
+          S.started = g.moves > 0 ? Date.now() : null;
         }
       } catch (e) {}
     }).catch(function () {}),
@@ -72,7 +72,7 @@ function newDeck() {
 function deal() {
   var deck = newDeck();
   S = { id: 'g' + Date.now(), stock: [], waste: [], fnd: [[], [], [], []],
-        tab: [[], [], [], [], [], [], []], moves: 0, elapsed: 0, started: Date.now(), won: false };
+        tab: [[], [], [], [], [], [], []], moves: 0, elapsed: 0, started: null, won: false };
   for (var c = 0; c < 7; c++) for (var k = 0; k <= c; k++) S.tab[c].push(deck.pop());
   S.tab.forEach(function (col) { last(col).up = true; });
   S.stock = deck;
@@ -156,8 +156,8 @@ function autoFoundation() {
 }
 
 function afterMove() {
+  if (!S.started) S.started = Date.now(); // timer starts on the first move
   if (S.fnd.reduce(function (n, p) { return n + p.length; }, 0) === 52) win();
-  updateFinishBtn();
   render(); saveGame();
 }
 
@@ -176,8 +176,16 @@ function win() {
 function allRevealed() {
   return S.stock.length === 0 && S.tab.every(function (c) { return c.every(function (k) { return k.up; }); });
 }
-function updateFinishBtn() {
-  $('btn-finish').className = allRevealed() && !S.won ? '' : 'hidden';
+function maybeAutoFinish() {
+  if (!finishing && !S.won && allRevealed()) startFinish();
+}
+function startFinish() {
+  if (finishing) return;
+  finishing = true;
+  var iv = setInterval(function () {
+    finishStep();
+    if (!finishing) clearInterval(iv);
+  }, 120);
 }
 
 function finishStep() {
@@ -264,8 +272,8 @@ function tap(pileId, idx) {
 
 function layout() {
   var board = $('board');
-  var boardW = Math.min(board.parentElement.clientWidth, 520);
-  var gap = Math.max(4, boardW * 0.02);
+  var boardW = Math.min(board.parentElement.clientWidth, 600);
+  var gap = Math.max(3, boardW * 0.014);
   var cardW = Math.floor((boardW - 6 * gap) / 7);
   var cardH = Math.round(cardW * 1.42);
   var topH = cardH;
@@ -289,8 +297,8 @@ function makeCard(c, x, y, z, pileId, idx, selected) {
   el.style.zIndex = z;
   el.style.fontSize = Math.round(metric.w * 0.32) + 'px';
   if (c.up) {
-    el.innerHTML = '<span class="r">' + RANKS[c.r - 1] + '</span><span class="s">' + SUITS[c.s] + '</span>' +
-      '<span class="big">' + SUITS[c.s] + '</span>';
+    el.innerHTML = '<span class="idx"><span class="r">' + RANKS[c.r - 1] + '</span><span class="s">' + SUITS[c.s] + '</span></span>' +
+      '<span class="pip">' + SUITS[c.s] + '</span>';
   }
   el.dataset.pile = pileId; el.dataset.idx = idx;
   return el;
@@ -363,7 +371,7 @@ function render() {
   $('time').textContent = fmtTime(S.elapsed);
   $('score').textContent = stats.wins + ' wins' + (stats.best ? ' · best ' + fmtTime(stats.best) : '');
   $('btn-draw').textContent = 'Draw ' + drawMode;
-  updateFinishBtn();
+  maybeAutoFinish();
 }
 
 function fmtTime(sec) {
@@ -429,14 +437,6 @@ $('btn-new').onclick = deal;
 $('btn-again').onclick = deal;
 $('btn-undo').onclick = undo;
 $('btn-draw').onclick = function () { drawMode = drawMode === 1 ? 3 : 1; saveStats(); render(); };
-$('btn-finish').onclick = function () {
-  if (finishing) return;
-  finishing = true;
-  var iv = setInterval(function () {
-    finishStep();
-    if (!finishing) clearInterval(iv);
-  }, 120);
-};
 
 window.addEventListener('resize', render);
 
