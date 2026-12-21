@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>Solitaire</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <div class="stats">
+    <span id="time">0:00</span>
+    <span id="moves">0 moves</span>
+    <span id="score"></span>
+  </div>
+  <div class="actions">
+    <button id="btn-new">New</button>
+    <button id="btn-draw">Draw 1</button>
+    <button id="btn-undo">Undo</button>
+    <button id="btn-finish" class="hidden">Finish</button>
+  </div>
+</header>
+<main id="board">
+  <div id="stock" class="slot"></div>
+  <div id="waste" class="slot"></div>
+  <div id="fnd0" class="slot fnd"></div>
+  <div id="fnd1" class="slot fnd"></div>
+  <div id="fnd2" class="slot fnd"></div>
+  <div id="fnd3" class="slot fnd"></div>
+  <div id="tab0" class="col"></div>
+  <div id="tab1" class="col"></div>
+  <div id="tab2" class="col"></div>
+  <div id="tab3" class="col"></div>
+  <div id="tab4" class="col"></div>
+  <div id="tab5" class="col"></div>
+  <div id="tab6" class="col"></div>
+</main>
+<div id="win" class="hidden">
+  <div class="win-card">
+    <h2>You won!</h2>
+    <p id="win-stats"></p>
+    <button id="btn-again">New game</button>
+  </div>
+</div>
+<script src="game.js"></script>
+</body>
+</html>

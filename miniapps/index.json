@@ -10,6 +10,17 @@
       "packageUrl": "com.happyquokka.miniapps.spanishverbs-1.2.0.miniapp",
       "sha256": "61813b2868d2fbb284ca1205b7584184bb58fd240972980249c1f1e8f10dfe13",
       "sizeBytes": 5753
+    },
+    {
+      "appId": "com.happyquokka.miniapps.solitaire",
+      "name": "Solitaire",
+      "version": "1.0.0",
+      "versionCode": 1,
+      "type": "game",
+      "iconUrl": null,
+      "packageUrl": "com.happyquokka.miniapps.solitaire-1.0.0.miniapp",
+      "sha256": "7bb15bf514078a9f941e47f9253a25d9a74624eb604f748be58858e5a0b62b83",
+      "sizeBytes": 7682
     }
   ]
 }

@@ -1,0 +1,100 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body {
+  background: #14361f;
+  background: radial-gradient(ellipse at top, #1d4d2d 0%, #0e2917 100%);
+  color: #e8e4d8;
+  font-family: system-ui, sans-serif;
+  user-select: none;
+  -webkit-user-select: none;
+  overflow-x: hidden;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 8px;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.stats { display: flex; gap: 12px; font-variant-numeric: tabular-nums; font-size: 14px; opacity: .9; }
+.actions { display: flex; gap: 6px; }
+button {
+  background: #2a5a3a;
+  color: #e8e4d8;
+  border: 1px solid #3d7a50;
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-size: 13px;
+}
+button:active { background: #357048; }
+.hidden { display: none !important; }
+
+#board { position: relative; margin: 4px auto 40px; }
+#board, #board * { touch-action: none; }
+
+.slot, .col { position: absolute; }
+.slot {
+  border: 2px dashed rgba(232, 228, 216, .25);
+  border-radius: 7px;
+}
+.slot .hint {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  color: rgba(232, 228, 216, .3);
+}
+.col { border-radius: 7px; }
+.col.drop-ok, .slot.drop-ok { outline: 2px solid #d4a94e; outline-offset: -2px; }
+
+.card {
+  position: absolute;
+  background: #f5f2ea;
+  border-radius: 7px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .45);
+  color: #1a1a1a;
+  display: flex;
+  flex-direction: column;
+  padding: 3px 5px;
+  font-weight: 700;
+  line-height: 1.05;
+  overflow: hidden;
+}
+.card .r { font-size: 1em; }
+.card .s { font-size: 1.1em; margin-top: -2px; }
+.card .big {
+  position: absolute;
+  right: 4px;
+  bottom: 2px;
+  font-size: 1.6em;
+  opacity: .85;
+}
+.card.red { color: #b3352c; }
+.card.back {
+  background: #2b4f9e repeating-linear-gradient(45deg, #2b4f9e, #2b4f9e 4px, #274585 4px, #274585 8px);
+  border: 2px solid #f5f2ea;
+}
+.card.sel { box-shadow: 0 0 0 3px #d4a94e, 0 2px 6px rgba(0, 0, 0, .5); }
+
+#win {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, .6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+.win-card {
+  background: #1d4d2d;
+  border: 1px solid #d4a94e;
+  border-radius: 12px;
+  padding: 24px 32px;
+  text-align: center;
+}
+.win-card h2 { color: #d4a94e; margin-bottom: 8px; }
+.win-card p { margin-bottom: 16px; }
